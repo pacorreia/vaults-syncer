@@ -1,4 +1,4 @@
-FROM golang:1.27.3-alpine AS builder
+FROM golang:1.27.5-alpine AS builder
 WORKDIR /build
 COPY go.mod go.sum ./
 RUN go mod download
@@ -6,7 +6,7 @@ COPY . .
 # Pure Go — no CGO, no apk packages needed
 RUN CGO_ENABLED=0 go build -o mock-vault ./testdata/mock-vault/
 
-FROM alpine:3.24
+FROM alpine:3.25
 WORKDIR /app
 COPY --from=builder /build/mock-vault .
 EXPOSE 8000 8001
